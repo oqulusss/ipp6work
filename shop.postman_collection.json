@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Работа 6. Компьютерный магазин",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Каталог",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Ответ по ReDoc\", () => pm.expect(pm.response.json()).to.eql([{\"id\": 1, \"name\": \"Мышь\", \"price\": 800}, {\"id\": 2, \"name\": \"Клавиатура\", \"price\": 1500}]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Добавление",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Монитор\", \"price\": 12000}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Ответ по ReDoc\", () => pm.expect(pm.response.json()).to.eql({\"id\": 3, \"name\": \"Монитор\", \"price\": 12000}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Карточка",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Ответ по ReDoc\", () => pm.expect(pm.response.json()).to.eql({\"id\": 1, \"name\": \"Мышь\", \"price\": 800}));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:4010",
+      "type": "string"
+    }
+  ]
+}

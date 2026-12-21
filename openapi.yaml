@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: Компьютерный магазин
+  version: 1.0.0
+  description: Учебный каталог. Prism возвращает фиксированные примеры. Для проверки используйте товар с номером 1.
+servers:
+  - url: /
+paths:
+  /products:
+    get:
+      summary: Получить каталог
+      operationId: listProducts
+      responses:
+        '200':
+          description: Товары магазина
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+              example:
+                - {id: 1, name: Мышь, price: 800}
+                - {id: 2, name: Клавиатура, price: 1500}
+    post:
+      summary: Добавить товар
+      operationId: createProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewProduct'
+            example: {name: Монитор, price: 12000}
+      responses:
+        '201':
+          description: Товар создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+              example: {id: 3, name: Монитор, price: 12000}
+  /products/{id}:
+    get:
+      summary: Получить товар по номеру
+      operationId: getProduct
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        '200':
+          description: Карточка товара
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+              example: {id: 1, name: Мышь, price: 800}
+components:
+  schemas:
+    NewProduct:
+      type: object
+      required: [name, price]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        price:
+          type: integer
+          minimum: 1
+          description: Цена в рублях
+    Product:
+      allOf:
+        - $ref: '#/components/schemas/NewProduct'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: integer
+              minimum: 1

@@ -1,0 +1,14 @@
+{
+  "name": "practice-6",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@stoplight/prism-cli": "^5.16.0",
+    "redoc-cli": "^0.13.21"
+  },
+  "scripts": {
+    "docs": "redoc-cli bundle openapi.yaml -o redoc.html --disableGoogleFont",
+    "start": "node server.js",
+    "build": "npm run docs"
+  }
+}
