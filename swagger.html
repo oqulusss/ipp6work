@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swagger UI — Компьютерный магазин</title>
+  <link rel="stylesheet" href="/swagger/swagger-ui.css">
+  <style>body{margin:0}nav{padding:14px 20px;font:16px Arial;border-bottom:1px solid #ccc}nav a{margin-right:20px}</style>
+</head>
+<body>
+  <nav><a href="/">ReDoc</a><a href="/openapi.yaml">OpenAPI</a><a href="/postman.json">Postman</a></nav>
+  <div id="swagger-ui"></div>
+  <script src="/swagger/swagger-ui-bundle.js"></script>
+  <script>
+    SwaggerUIBundle({
+      url: '/openapi.yaml',
+      dom_id: '#swagger-ui',
+      deepLinking: true,
+      validatorUrl: null,
+      presets: [SwaggerUIBundle.presets.apis],
+      defaultModelsExpandDepth: 1
+    });
+  </script>
+</body>
+</html>

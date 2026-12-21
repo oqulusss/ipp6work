@@ -4,7 +4,8 @@
   "private": true,
   "dependencies": {
     "@stoplight/prism-cli": "^5.16.0",
-    "redoc-cli": "^0.13.21"
+    "redoc-cli": "^0.13.21",
+    "swagger-ui-dist": "5.36.0"
   },
   "scripts": {
     "docs": "redoc-cli bundle openapi.yaml -o redoc.html --disableGoogleFont",
